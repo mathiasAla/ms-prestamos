@@ -65,14 +65,13 @@ cd ms-prestamos
 CREATE DATABASE db_prestamos;
 ```
 
-3. Editar `src/main/resources/application.properties` y colocar el usuario y
-la contraseña de MySQL. Si los otros servicios usan otros puertos, ajustar
-también sus URLs:
-```properties
-spring.datasource.username=root
-spring.datasource.password=TU_PASSWORD
-usuarios.service.url=http://localhost:8081
-catalogo.service.url=http://localhost:8082
+3. Definir la contraseña de MySQL como variable de entorno. El archivo
+`application.properties` ya no la contiene:
+- Windows (PowerShell): `$env:DB_PASSWORD="TU_PASSWORD"`
+- Linux o macOS: `export DB_PASSWORD=TU_PASSWORD`
+
+Si tu usuario de MySQL no es `root`, cambia `spring.datasource.username`
+en ese archivo.
 ```
 
 4. Compilar y empaquetar (genera `target/ms-prestamos-1.0.0.jar`):
